@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Icon } from './Icon';
 import { InboxInvestigator } from './InboxInvestigator';
+import { cafePhoto, WhereIsMyPhone } from './phone/WhereIsMyPhone';
+import { phoneGameTitle, phoneScenes } from './phone/scenes';
 import { scenarios } from './scenarios';
 import { SafeToShare } from './sharing/SafeToShare';
 import { puppyPhoto } from './sharing/SharingPreview';
@@ -13,11 +15,13 @@ const pageTitles = {
   home: 'Threatwise',
   inbox: 'Inbox Investigator | Threatwise',
   sharing: 'Safe to Share? | Threatwise',
+  phone: `${phoneGameTitle} | Threatwise`,
 };
 
 function currentPage(): keyof typeof pageTitles {
   if (location.hash === '#/inbox') return 'inbox';
   if (location.hash === '#/safe-to-share') return 'sharing';
+  if (location.hash === '#/wheres-my-phone') return 'phone';
   return 'home';
 }
 
@@ -25,7 +29,7 @@ function Home() {
   return <main className="shell game-home">
     <header className="game-home-intro">
       <h1 tabIndex={-1}>Choose a game</h1>
-      <p>Practice what to do with unexpected messages and everyday posts.</p>
+      <p>Practice everyday decisions about messages, sharing, and keeping your phone safe.</p>
     </header>
     <div className="game-grid">
       <a className="game-card" href="#/inbox" aria-labelledby="home-inbox-title">
@@ -47,6 +51,15 @@ function Home() {
           <p>{sharingRounds.length} rounds · Untimed</p>
           <h2 id="home-sharing-title">Safe to Share?</h2>
           <p>Decide what’s safe to share in everyday photos, messages, and posts.</p>
+          <span>Play game <Icon name="arrow" size={18} /></span>
+        </div>
+      </a>
+      <a className="game-card" href="#/wheres-my-phone" aria-labelledby="home-phone-title">
+        <div className="game-card-art phone-card-art"><img src={cafePhoto} alt="" width="900" height="600" /></div>
+        <div className="game-card-copy">
+          <p>{phoneScenes.length} decisions · Untimed</p>
+          <h2 id="home-phone-title">{phoneGameTitle}</h2>
+          <p>Follow a missing phone story and learn how to protect what’s on it.</p>
           <span>Play game <Icon name="arrow" size={18} /></span>
         </div>
       </a>
@@ -89,6 +102,7 @@ function App() {
       <div data-page="home" hidden={page !== 'home'}><Home /></div>
       <div data-page="inbox" hidden={page !== 'inbox'}><InboxInvestigator /></div>
       <div data-page="sharing" hidden={page !== 'sharing'}><SafeToShare /></div>
+      <div data-page="phone" hidden={page !== 'phone'}><WhereIsMyPhone /></div>
     </div>
   </>;
 }
