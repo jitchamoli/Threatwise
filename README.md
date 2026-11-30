@@ -16,6 +16,12 @@ Work through five everyday situations involving a puppy photo, a boarding pass, 
 
 Tap a highlighted detail to conceal it. After deciding, see what your audience would have received and why another choice might work better. Retry any round as you play or from the results screen.
 
+## Play Where’s My Phone?
+
+Work through five decisions after leaving your phone at a café. Practise looking for the phone, deciding when to lock or erase it, and protecting your phone number and accounts. See how an early erase changes the recovery scene, or replay any decision from the results screen.
+
+For real devices, use the official [lost iPhone guide](https://support.apple.com/en-us/101593) or [lost Android guide](https://support.google.com/accounts/answer/6160491?hl=en).
+
 ## Run locally
 
 Use Node.js 24 and npm.
@@ -31,9 +37,9 @@ Open the local URL printed by Vite. The app is built with React, TypeScript, and
 
 ## Build and test
 
-Run `npm test` to check the scenario data, inbox scores, saved progress, and sharing outcomes. Run `npm run build` to generate the production site in `dist/`.
+Run `npm test` to check the scenario data, inbox scores, saved progress, sharing outcomes, and the phone story’s alternate recovery scene. Run `npm run build` to generate the production site in `dist/`.
 
-The game content lives in [`src/scenarios.ts`](src/scenarios.ts) and [`src/sharing/rounds.ts`](src/sharing/rounds.ts).
+The game content lives in [`src/scenarios.ts`](src/scenarios.ts), [`src/sharing/rounds.ts`](src/sharing/rounds.ts), and [`src/phone/scenes.ts`](src/phone/scenes.ts).
 
 ## License
 
