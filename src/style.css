@@ -36,12 +36,14 @@ svg { flex: none; }
 .game-home-intro { margin-bottom: 24px; }
 .game-home-intro h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.05; letter-spacing: -.055em; }
 .game-home-intro p { margin-top: 10px; color: var(--muted); font-size: 16px; }
-.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .game-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dce2eb; border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; }
 .game-card:hover { border-color: #8e81aa; box-shadow: 0 5px 18px #24203412; }
 .game-card-art { position: relative; overflow: hidden; aspect-ratio: 2.45; background: #e5eee7; }
 .game-card-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .phone-card-art img { object-position: center; }
+.call-card-art { display: grid; place-items: center; background: #2f3156; color: #ece6ff; }
+.call-card-art svg { box-sizing: content-box; padding: 13px; border: 1px solid #a99dc1; border-radius: 18px; background: #444167; }
 .inbox-card-art { background: #171c31; color: var(--mint); }
 .inbox-card-art .orbit { left: 50%; }
 .inbox-card-art .envelope { top: 50%; left: 50%; width: 110px; height: 87px; transform: translate(-50%, -50%) rotate(-9deg); }
@@ -51,6 +53,10 @@ svg { flex: none; }
 .game-card-copy p { color: var(--muted); font-size: 14px; line-height: 1.45; }
 .game-card-copy p:first-child { color: var(--plum); font-size: 12px; font-weight: 750; }
 .game-card-copy > span { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 13px; color: var(--plum); font-size: 14px; font-weight: 750; }
+
+@media (max-width: 950px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .hero { position: relative; isolation: isolate; overflow: hidden; color: white; background: #171c31; border-radius: 22px; margin-block: 28px 23px; min-height: 231px; }
 .hero-copy { padding: 35px 42px; position: relative; z-index: 1; }

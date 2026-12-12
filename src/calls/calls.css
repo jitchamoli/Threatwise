@@ -1,0 +1,62 @@
+.call-game { --call-ink: #2f3156; --call-tint: #efedf8; }
+
+.call-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block: 28px 20px;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 18px;
+  color: white;
+  background: var(--call-ink);
+}
+
+.call-hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.06; letter-spacing: -.05em; }
+.call-hero p { margin-top: 8px; color: #e2dff1; line-height: 1.5; }
+.call-hero > svg { margin-inline: 4%; color: #c5bce9; }
+.call-panel { max-width: 820px; margin-inline: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.call-progress { display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); color: var(--call-ink); font-size: 13px; font-weight: 750; }
+.call-progress progress { width: 120px; margin: 0; }
+.call-body { padding: clamp(13px, 3vw, 25px); }
+.call-body h2 { font-size: clamp(23px, 4vw, 34px); letter-spacing: -.035em; }
+.call-context { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.call-transcript { margin-block: 15px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #faf9fd; }
+.call-transcript-header { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 9px; }
+.call-transcript h3 { display: flex; align-items: center; gap: 7px; font-size: 15px; }
+.call-message { padding: 8px 10px; border-radius: 8px; background: white; border: 1px solid var(--line); }
+.call-message + .call-message { margin-top: 7px; }
+.call-message strong, .call-message h4 { margin: 0; color: var(--call-ink); font-size: 12px; }
+.call-message p { margin-top: 3px; font-size: 14px; line-height: 1.5; }
+.call-question { margin-left: min(12%, 40px); background: var(--call-tint); }
+
+.call-choices { display: grid; gap: 7px; }
+.call-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #dfdbea;
+  border-radius: 8px;
+  color: var(--ink);
+  background: white;
+  text-align: left;
+  font-weight: 700;
+}
+.call-choice:hover, .call-secondary:hover { background: var(--call-tint); }
+.call-choice svg { color: var(--call-ink); }
+.call-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.call-secondary { min-height: 44px; padding: 6px 9px; border: 0; border-radius: 7px; color: var(--call-ink); background: transparent; font-size: 13px; font-weight: 750; }
+.call-audio p { font-size: 12px; }
+.call-game .primary { min-height: 44px; }
+.call-feedback p { margin-top: 5px; }
+.call-replay-list { margin-block: 15px; padding: 0; list-style: none; }
+
+@media (max-width: 640px) {
+  .call-hero { margin-block: 13px; }
+  .call-hero > svg { display: none; }
+  .call-progress { padding: 12px 13px; }
+}
